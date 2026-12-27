@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Regras voltadas a bibliotecas públicas; esta solution é uma aplicação. -->
+    <NoWarn>$(NoWarn);CA1000;CA1716;CA2225</NoWarn>
+  </PropertyGroup>
+</Project>

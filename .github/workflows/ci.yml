@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - run: dotnet restore
+      - run: dotnet format --no-restore --verify-no-changes
+      - run: dotnet build --no-restore -warnaserror
+      - run: dotnet test --no-build
+
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: scripts/create-env.sh
+      - run: docker compose up --build --detach
+      - name: Aguardar a API
+        run: curl --silent --fail --retry 30 --retry-delay 1 --retry-all-errors http://localhost:8080/health/ready
+      - run: scripts/smoke-test.sh
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker compose logs

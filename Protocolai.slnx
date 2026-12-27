@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Protocolai.Api/Protocolai.Api.csproj" />
+    <Project Path="src/Protocolai.Application/Protocolai.Application.csproj" />
+    <Project Path="src/Protocolai.Domain/Protocolai.Domain.csproj" />
+    <Project Path="src/Protocolai.Infrastructure/Protocolai.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Protocolai.IntegrationTests/Protocolai.IntegrationTests.csproj" />
+    <Project Path="tests/Protocolai.UnitTests/Protocolai.UnitTests.csproj" />
+  </Folder>
+</Solution>
