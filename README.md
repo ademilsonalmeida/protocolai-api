@@ -97,4 +97,8 @@ Falhas seguem o ProblemDetails com um `code` estável, como `COMPLAINT_NOT_FOUND
 - Não há confirmação de e-mail nem recuperação de senha.
 - Atrás de um proxy, defina `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`; sem isso, o limite de tentativas de login conta todos os usuários como um só.
 
+## Licença
+
+Código sob a licença [MIT](LICENSE).
+
 O PDF usa o QuestPDF sob a licença Community, que tem [condições de uso](https://www.questpdf.com/license/) próprias.
