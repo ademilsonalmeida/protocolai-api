@@ -48,8 +48,6 @@ public sealed class EvidencesController : ApiControllerBase
             return Failure(result.Error);
         }
 
-        // Impede que o navegador interprete como página um arquivo enviado por usuário.
-        Response.Headers.XContentTypeOptions = "nosniff";
         return File(result.Value.Content, result.Value.ContentType, result.Value.FileName);
     }
 

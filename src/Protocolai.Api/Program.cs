@@ -24,6 +24,7 @@ builder.Services.AddHealthChecks().AddDbContextCheck<ProtocolaiDbContext>(tags: 
 
 var app = builder.Build();
 
+app.UseNoSniff();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseCors(policy => policy
